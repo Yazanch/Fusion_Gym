@@ -1,0 +1,2551 @@
+/* ==========================================================================
+   1. متغيرات الألوان (الأبيض، الأسود، والأحمر الرياضي)
+   لتغيير أي لون في الصفحة كاملة، عدّل الكود اللوني هنا فقط!
+   ========================================================================== */
+:root {
+    --black: #0f0f0f;              
+    --dark-gray: #181818;           
+    --red: #a82424;         
+    --red-hover: #8c1d1d;              
+    --white: #f5f5f5;          
+    --light-gray: #b0b0b0;
+    --border: #2a2a2a;
+}
+
+/* ==========================================================================
+   2. إعدادات الصفحة العامة (Reset & Base)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth; /* لجعل التنقل بين أقسام الصفحة ناعماً عند الضغط على الأزرار */
+}
+
+html, body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #160505 0%, var(--black) 70%); /* تخفيف التدرج الأحمر في الخلفية */
+    color: var(--white);
+    line-height: 1.6;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* إخفاء الخطوط الأفقية <hr> القديمة لأننا سنستخدم مسافات وحدود عصرية */
+hr {
+    display: none;
+}
+
+/* تنسيق الروابط العامة */
+a {
+    color: var(--red);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: var(--white);
+}
+
+/* ==========================================================================
+   3. الشريط العلوي وقائمة التنقل (Header & Navbar)
+   ========================================================================== */
+header {
+    background-color: var(--black);
+    border-bottom: 3px solid var(--red); /* خط أحمر رياضي أسفل القائمة */
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* تنسيق الشعار واسم النادي */
+header div a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--white);
+}
+
+header img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid var(--red);
+    object-fit: cover;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    color: var(--white);
+}
+
+/* تنسيق قائمة الروابط */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    color: var(--white);
+    font-weight: bold;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-size: 0.95rem;
+}
+
+nav ul li a:hover {
+    background-color: var(--red);
+    color: var(--white);
+}
+
+/* تلوين خيار القائمة بالأحمر عند اختياره على اللابتوب والموبايل */
+header #mainNav ul li a.nav-selected,
+header #mainNav ul li a.nav-selected:focus {
+    color: var(--red) !important;
+}
+
+/* إظهار النص بالأبيض عند تمرير الفأرة على اللابتوب فقط */
+@media (hover: hover) {
+    header #mainNav ul li a.nav-selected:hover {
+        color: var(--white) !important;
+    }
+}
+
+/* تثبيت اللون الأحمر للخيار المحدد على الموبايل حتى الضغط في مكان آخر */
+@media (hover: none) {
+    header #mainNav ul li a.nav-selected,
+    header #mainNav ul li a.nav-selected:hover,
+    header #mainNav ul li a.nav-selected:focus {
+        color: var(--red) !important;
+    }
+}
+
+/* ==========================================================================
+   ضبط أبعاد الهيدر على شاشة الموبايل لمنع خروج أي عنصر خارج الإطار
+   ========================================================================== */
+@media (max-width: 850px) {
+    header {
+        padding: 10px 10px !important;
+        gap: 6px !important;
+    }
+
+    header .logo-area {
+        gap: 6px !important;
+    }
+
+    header .logo-img {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    header .logo-area h1 {
+        font-size: 0.92rem !important;
+        white-space: nowrap !important;
+        line-height: 1.1 !important;
+    }
+
+    /* تقليل المسافة بين أيقونة واتساب وزر الترجمة وزر FAQ وأيقونة القائمة */
+    header .header-actions,
+    header > div:last-child {
+        gap: 6px !important;
+    }
+
+    header .whatsapp-btn,
+    header .whatsapp-float {
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    header .lang-btn {
+        padding: 4px 9px !important;
+        font-size: 0.74rem !important;
+    }
+
+    header .menu-toggle,
+    header #menuToggle {
+        padding: 4px 6px !important;
+        font-size: 1.25rem !important;
+    }
+}
+
+/* ==========================================================================
+   منع انكسار نص "أسئلة شائعة" لسطرين وتوحيد ارتفاع الأزرار على الموبايل
+   ========================================================================== */
+@media (max-width: 850px) {
+    header .lang-btn {
+        white-space: nowrap !important;
+        padding: 9px 15px !important;
+        font-size: 0.72rem !important;
+        line-height: 1.2 !important;
+    }
+
+    header .logo-area h1 {
+        font-size: 0.85rem !important;
+        white-space: nowrap !important;
+    }
+
+    header .logo-img {
+        width: 30px !important;
+        height: 30px !important;
+    }
+}
+
+/* ==========================================================================
+   4. تنسيق الأقسام الرئيسية (Main & Sections)
+   ========================================================================== */
+section {
+    padding: 70px 8%;
+    border-bottom: 1px solid var(--border);
+}
+
+/* تلوين الأقسام الزوجية بلون رمادي داكن لتمييزها عن بعضها */
+section:nth-child(even) {
+    background-color: var(--dark-gray);
+}
+
+section h2 {
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    border-left: 6px solid var(--red); /* خط أحمر جانبي لكل عنوان قسم */
+    padding-left: 15px;
+    color: var(--white);
+}
+
+section > p {
+    color: var(--light-gray);
+    margin-bottom: 35px;
+    font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   5. قسم الترحيب الأول (Hero Section) مع خلفية شعار النادي
+   ========================================================================== */
+main section:first-child {
+    /* وضع طبقة سوداء شفافة فوق صورة الشعار لكي تبقى النصوص البيضاء مقروءة بوضوح */
+    background: 
+        linear-gradient(rgba(13, 13, 13, 0.82), rgba(13, 13, 13, 0.88)),
+        url("fusion\ background.jpg") center/contain repeat;
+    
+    /* ملاحظة: إذا أردت أن تملأ الصورة الخلفية بالكامل بدلاً من أن تكون في المنتصف،
+       غيّر كلمة contain في السطر السابق إلى cover */
+       
+    background-color: var(--black);
+    text-align: center;
+    padding: 120px 8%;
+    min-height: 75vh; /* ارتفاع مناسب لإبراز الخلفية */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+main section:first-child h2 {
+    border-left: none;
+    padding-left: 0;
+    font-size: 2.8rem;
+    color: var(--white);
+}
+
+main section:first-child p:last-child {
+    margin-top: 30px;
+}
+
+/* تحويل روابط قسم الترحيب إلى أزرار رياضية */
+main section:first-child p:last-child a {
+    display: inline-block;
+    padding: 12px 28px;
+    margin: 5px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+main section:first-child p:last-child a:first-child {
+    background-color: var(--red);
+    color: var(--white);
+}
+
+main section:first-child p:last-child a:first-child:hover {
+    background-color: var(--red-dark);
+}
+
+main section:first-child p:last-child a:last-child {
+    border: 2px solid var(--white);
+    color: var(--white);
+}
+
+main section:first-child p:last-child a:last-child:hover {
+    background-color: var(--white);
+    color: var(--black);
+}
+
+/* ==========================================================================
+   6. قسم حالة الاشتراك (تضبيط الأبعاد لنموذج البحث والجدول)
+   ========================================================================== */
+#tracker form {
+    background-color: var(--black);
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--red);
+    max-width: 750px;
+    margin: 0 auto 35px auto; /* توسيط بطاقة البحث بشكل أنيق */
+}
+
+/* وضع حقل الاسم وحقل الرقم الوطني بجانب بعضهما بالتساوي */
+#tracker .input-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+#tracker .input-group {
+    flex: 1 1 250px;
+}
+
+#tracker label {
+    font-weight: bold;
+    color: var(--white);
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+#tracker input {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background-color: var(--dark-gray);
+    color: var(--white);
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+#tracker input:focus {
+    outline: none;
+    border-color: var(--red);
+}
+
+#tracker button {
+    background-color: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 13px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+}
+
+#tracker button:hover {
+    background-color: var(--red-dark);
+}
+
+/* تنسيق حاوية الجدول والجدول نفسه */
+#tracker .table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#tracker table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--black);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#tracker th {
+    background-color: var(--red);
+    color: var(--white);
+    text-align: left;
+    padding: 15px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+#tracker td {
+    padding: 16px 15px;
+    border-bottom: 1px solid var(--border);
+    color: var(--white);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   استهداف عمود STATUS الأخير فقط في الجدول على الموبايل لمنع انقطاع النص
+   ========================================================================== */
+@media (max-width: 850px) {
+    table th:last-child,
+    table td:last-child,
+    table td:last-child span {
+        white-space: normal !important;
+        word-break: break-word !important;
+        line-height: 1.25 !important;
+        padding-inline: 3px !important;
+        text-align: center !important;
+    }
+}
+
+
+
+/* ==========================================================================
+   7. البطاقات (باقات الاشتراك، الكلاسات، والمدربين)
+   ========================================================================== */
+/* جعل البطاقات تصطف بجانب بعضها تلقائياً */
+#plans, #classes, #trainers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+/* جعل العنوان والوصف يأخذان العرض الكامل فوق البطاقات */
+#plans h2, #plans > p,
+#classes h2, #classes > p,
+#trainers h2, #trainers > p {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* إخفاء وسوم <br> بين البطاقات */
+#plans br, #classes br, #trainers br {
+    display: none;
+}
+
+/* التصميم الموحد للبطاقة */
+article {
+    background-color: var(--black);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--red);
+    border-radius: 10px;
+    padding: 25px;
+    flex: 1 1 280px; /* تتوزع البطاقات بالتساوي وتتجاوب مع الشاشة */
+    transition: transform 0.3s ease;
+}
+
+article:hover {
+    transform: translateY(-6px);
+    border-color: var(--red);
+}
+
+article h3 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    color: var(--white);
+}
+
+/* تنسيق السعر في باقات الاشتراك */
+#plans article p strong {
+    font-size: 1.5rem;
+    color: var(--red);
+    display: block;
+    margin-bottom: 15px;
+}
+
+#plans ul {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+#plans ul li {
+    padding: 6px 0;
+    border-bottom: 1px solid #222;
+    color: var(--light-gray);
+}
+
+/* زر الاشتراك داخل البطاقة */
+#plans article a {
+    display: block;
+    text-align: center;
+    background-color: var(--red);
+    color: var(--white);
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+#plans article a:hover {
+    background-color: var(--white);
+    color: var(--black);
+}
+
+/* تنسيق الصور داخل الكلاسات والمدربين */
+#classes img,
+#trainers {
+    justify-content: center; /* توسيط بطاقات المدربين بشكل أنيق */
+}
+
+#trainers article {
+    flex: 1 1 280px;
+    max-width: 340px; 
+}
+
+#trainers img {
+    width: 100%;
+    height: auto;                /* إلغاء الطول الثابت ليأخذ النسبة الطولية تلقائياً */
+    aspect-ratio: 3 / 4;         /* نسبة طولية مثالية للبورتريه (العرض 3 والطول 4) */
+    object-fit: cover;           /* ملء الإطار بالكامل بدون تشويه الصورة */
+    object-position: center top; /* التركيز على أعلى الصورة لضمان ظهور الوجه والرأس بالكامل */
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 2px solid var(--border);
+    display: block;
+}
+
+#classes article p,
+#trainers article p {
+    color: var(--light-gray);
+    margin-bottom: 10px;
+}
+
+#classes article strong,
+#trainers article strong {
+    color: var(--red);
+}
+
+/* ==========================================================================
+   8. معرض صور النادي كشريط تمرير أفقي (Horizontal Gallery Slider)
+   ========================================================================== */
+#gallery .gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#gallery .gallery-header p {
+    color: var(--light-gray);
+    margin-bottom: 0;
+}
+
+/* أزرار الأسهم للتنقل يمين ويسار */
+.slider-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.slider-controls button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid var(--red);
+    background-color: var(--black);
+    color: var(--white);
+    font-size: 1.6rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.slider-controls button:hover {
+    background-color: var(--red);
+    transform: scale(1.08);
+}
+
+/* شريط الصور الأفقي */
+.gallery-slider {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 15px;
+}
+
+/* تلوين شريط السحب السفلي باللون الأحمر والأسود */
+.gallery-slider::-webkit-scrollbar {
+    height: 8px;
+}
+.gallery-slider::-webkit-scrollbar-track {
+    background: var(--black);
+    border-radius: 10px;
+}
+.gallery-slider::-webkit-scrollbar-thumb {
+    background: var(--red);
+    border-radius: 10px;
+}
+
+/* بطاقة الصورة الواحدة داخل الشريط */
+.gallery-slider figure {
+    flex: 0 0 320px; /* عرض كل صورة بحيث تظهر 3-4 صور وتنسحب البقية من اليمين */
+    scroll-snap-align: start;
+    background-color: var(--black);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+}
+
+.gallery-slider figure:hover {
+    border-color: var(--red);
+}
+
+.gallery-slider figure img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gallery-slider figure:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-slider figcaption {
+    padding: 12px 15px;
+    font-weight: bold;
+    text-align: center;
+    background-color: var(--black);
+    color: var(--white);
+    border-top: 2px solid var(--red);
+}
+
+/* ==========================================================================
+   9. تذييل الصفحة (Footer)
+   ========================================================================== */
+footer {
+    background-color: #050505;
+    padding: 50px 8% 25px;
+    border-top: 4px solid var(--red);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: space-between;
+}
+
+footer > div {
+    flex: 1 1 250px;
+}
+
+footer img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 2px solid var(--red);
+    margin-bottom: 10px;
+}
+
+footer h3, footer h4 {
+    color: var(--red);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+}
+
+footer p, footer li {
+    color: var(--light-gray);
+    margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   CONTACT & LOCATION CARD STYLING
+   ========================================================================== */
+.contact-box {
+    background-color: var(--dark-gray);      /* Dark athletic card background */
+    border: 1px solid var(--border);         /* Subtle dark border */
+    border-top: 4px solid var(--red);        /* Signature red accent line on top */
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.contact-box h4 {
+    color: var(--white);
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--red);
+    padding-left: 10px;
+}
+
+.contact-box p {
+    color: var(--light-gray);
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.contact-box p strong {
+    color: var(--white);
+    margin-right: 5px;
+}
+
+/* Phone and Email links */
+.contact-box p a:not(.map-btn) {
+    color: var(--light-gray);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.contact-box p a:not(.map-btn):hover {
+    color: var(--red);
+    text-decoration: underline;
+}
+
+/* Google Maps Button */
+.contact-box .map-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 22px;
+    background-color: var(--red);
+    color: var(--white);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    width: 100%;
+    text-align: center;
+}
+
+.contact-box .map-btn:hover {
+    background-color: var(--white);
+    color: var(--black);
+    transform: translateY(-2px);
+}
+
+/* تنسيق أيقونة الواتساب بجانب رقم الموبايل في قسم التواصل */
+.contact-mobile-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.contact-wa-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(37, 211, 102, 0.14);
+    border: 1px solid rgba(37, 211, 102, 0.45);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    padding: 0 !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    flex-shrink: 0 !important;
+}
+
+.contact-wa-icon svg {
+    width: 20px !important;
+    height: 20px !important;
+    display: block !important;
+    flex-shrink: 0 !important;
+}
+
+@media (hover: hover) {
+    .contact-wa-icon:hover {
+        transform: scale(1.1);
+        background-color: rgba(37, 211, 102, 0.28);
+    }
+}
+
+/* تقريب المسافة بين Phone و Mobile على الموبايل */
+@media (max-width: 850px) {
+    .contact-mobile-row {
+        margin-top: -6px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .contact-wa-icon {
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        min-height: 28px !important;
+    }
+
+    .contact-wa-icon svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+}
+
+/* ==========================================================================
+   تظبيط الهيدر والموبايل ليكون مريحاً للعين (Mobile & Desktop Polish)
+   ========================================================================== */
+header {
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--white);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* زر القائمة ☰ (مخفي على اللابتوب ويظهر فقط على الموبايل) */
+.mobile-menu-btn {
+    display: none;
+    background: var(--dark-gray);
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-size: 1.5rem;
+    padding: 4px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   9. قسم آراء المشتركين الموثّق (يُوضع قبل @media ليعمل على اللابتوب والموبايل)
+   ========================================================================== */
+.feedback-form {
+    background-color: var(--dark-gray);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 35px;
+}
+
+.feedback-form .input-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.feedback-form .input-group {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+}
+
+.feedback-form label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: var(--light-gray);
+}
+
+.feedback-form input,
+.feedback-form select,
+.feedback-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: var(--black);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--white);
+    font-size: 1rem;
+    font-family: inherit;
+    margin-bottom: 10px;
+}
+
+.feedback-form input:focus,
+.feedback-form select:focus,
+.feedback-form textarea:focus {
+    outline: none;
+    border-color: var(--red);
+}
+
+.feedback-form button {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--red);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 1rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 5px;
+}
+
+.feedback-form button:hover {
+    background-color: var(--red-hover);
+}
+
+/* شبكة بطاقات التعليقات */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.review-card {
+    background-color: var(--dark-gray);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--red);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.review-author {
+    font-weight: bold;
+    font-size: 1.05rem;
+    color: var(--white);
+}
+
+.verified-badge {
+    background-color: rgba(46, 204, 113, 0.15);
+    color: #2ecc71;
+    border: 1px solid #2ecc71;
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.review-stars {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.review-text {
+    color: var(--light-gray);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+/* زر عرض المزيد من التعليقات */
+.reviews-actions {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.load-more-btn {
+    background-color: transparent;
+    color: var(--white);
+    border: 2px solid var(--red);
+    padding: 10px 28px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.load-more-btn:hover {
+    background-color: var(--red);
+}
+
+/* منع انقسام العناوين والتاريخ (01/11/2026) على سطرين أبداً */
+#tracker th,
+#tracker td:nth-child(2), /* عمود تاريخ البداية */
+#tracker td:nth-child(3), /* عمود تاريخ الانتهاء */
+#tracker td:nth-child(6)  /* عمود الحالة Active */ {
+    white-space: nowrap;
+}
+
+
+
+/* ==========================================================================
+   تضبيط الهيدر والموبايل ليكون مريحاً للعين وبمسافات تنفس واسعة
+   ========================================================================== */
+@media (max-width: 850px) {
+    /* 1. شريط علوي رفيع وهادئ */
+    header {
+        padding: 12px 6%;
+    }
+
+    .header-top {
+        width: 100%;
+    }
+
+    header h1 {
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+    }
+
+    header img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    #mainNav {
+        display: none;
+        width: 100%;
+        margin-top: 15px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+    }
+
+    #mainNav.open {
+        display: block;
+    }
+
+    #mainNav ul {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    /* اللون الأصلي لأزرار القائمة */
+ #mainNav ul li a {
+    color: var(--white);
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    -webkit-tap-highlight-color: transparent; /* إزالة الوميض الأزرق الافتراضي على الموبايل */
+ }
+
+ /* يتغير اللون فقط على اللابتوب عند تمرير الفأرة (وليس على الموبايل) */
+ @media (hover: hover) {
+    #mainNav ul li a:hover {
+        color: var(--red);
+    }
+ }
+
+ /* يتغير اللون لحظة الضغط فقط ويعود فوراً بعد رفع الإصبع أو الفأرة */
+ #mainNav ul li a:active {
+    color: var(--red);
+    background-color: rgba(200, 30, 30, 0.15);
+ }
+
+    /* 2. إبعاد العناصر عن حواف الشاشة وزيادة المسافات بين الأقسام (Whitespace) */
+    section {
+        padding: 60px 7%; /* هوامش جانبية مريحة لإبعاد البطاقات عن حافة الهاتف */
+    }
+
+    /* 3. قسم الترحيب الأول بحجم هادئ ومريح */
+    main section:first-child {
+        padding: 75px 7%;
+        min-height: 55vh;
+    }
+
+    main section:first-child h2 {
+        font-size: 1.65rem;
+        line-height: 1.4;
+        margin-bottom: 18px;
+    }
+
+    main section:first-child p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    main section:first-child p:last-child a {
+        display: block;
+        width: 100%;
+        margin: 12px 0;
+        padding: 14px 20px;
+        font-size: 0.9rem;
+    }
+
+    /* 4. عناوين الأقسام والفقرات */
+    section h2 {
+        font-size: 1.45rem;
+        margin-bottom: 12px;
+        padding-left: 12px;
+    }
+
+    section > p {
+        font-size: 0.95rem;
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+
+    /* 5. البطاقات (الباقات، الكلاسات، المدربين) بمسافات داخلية وخارجية مريحة */
+    #plans, #classes, #trainers {
+        gap: 28px; /* مسافة واضحة بين كل بطاقة والتي تليها */
+    }
+
+    article {
+        padding: 24px 20px;
+        border-radius: 12px;
+    }
+
+    article h3 {
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+    }
+
+    /* 6. نموذج البحث والجدول */
+    #tracker form {
+        padding: 22px 18px;
+        margin-bottom: 30px;
+    }
+
+    #tracker th, #tracker td {
+        padding: 12px 10px;
+        font-size: 0.85rem;
+    }
+
+    /* 7. شريط صور النادي */
+    .gallery-slider figure {
+        flex: 0 0 82%; /* يترك جزءاً من الصورة التالية ظاهراً ليشجع على السحب */
+    }
+
+    .gallery-slider figure img {
+        height: 200px;
+    }
+
+    /* 8. تذييل الصفحة (Footer) */
+    footer {
+        padding: 50px 7% 30px;
+        gap: 35px;
+    }
+
+        /* ======================================================================
+       جعل بطاقات الكلاسات والمدربين (كل اثنتين بجانب بعضهما) على الموبايل
+       ====================================================================== */
+    #classes, #trainers {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* يجبر العمودين على تقاسم عرض الشاشة بالتساوي 50% لكل عمود */
+        gap: 12px;
+        width: 100%;
+    }
+
+
+    /* إبقاء العنوان الرئيسي والوصف بعرض الشاشة الكامل فوق الشبكة */
+    #classes h2, #classes > p,
+    #trainers h2, #trainers > p {
+        grid-column: 1 / -1;
+    }
+
+    /* تكييف حجم البطاقات والخطوط لتناسب العرض الثنائي على الموبايل */
+    #classes article, #trainers article {
+        padding: 14px 12px;
+        max-width: 100%;
+        min-width: 0;       /* يمنع البطاقة من التمدد وتجاوز عرض العمود */
+        overflow: hidden;   /* يضمن عدم خروج أي محتوى عن إطار البطاقة */
+    }
+
+    #classes article h3, #trainers article h3 {
+        font-size: 1.05rem;
+        margin-bottom: 6px;
+    }
+
+        #classes article h3 {
+        font-size: 0.95rem;
+        min-height: 2.6em; /* يوحّد مساحة العنوان سواء كان سطراً واحداً أو سطرين */
+        display: flex;
+        align-items: center;
+    }
+
+    #classes article p, #trainers article p {
+        font-size: 0.82rem;
+        line-height: 1.4;
+        margin-bottom: 6px;
+    }
+
+        /* الحفاظ على النسبة الأفقية الطبيعية لصور الكلاسات لمنع قصها */
+    #classes img {
+        width: 100%;
+        height: auto;                /* إلغاء الطول الثابت */
+        aspect-ratio: 16 / 10;       /* نسبة عرضية تحافظ على ظهور الصورة كاملة بدون قص */
+        object-fit: cover;
+        object-position: center;
+        margin-bottom: 10px;
+    }
+
+    /* الحفاظ على الشكل الطولي لصور المدربين مع تقليل الهامش */
+    #trainers img {
+        aspect-ratio: 3 / 4;
+        margin-bottom: 10px;
+    }
+
+        #gallery {
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+        /* ======================================================================
+       جعل بطاقتي الاشتراك (الرجال 350k والنساء 250k) بجانب بعضهما على الموبايل
+       ====================================================================== */
+    #plans {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* عمودان متساويان 50% لكل باقة */
+        gap: 12px;
+        width: 100%;
+    }
+
+    /* إبقاء العنوان والوصف بعرض الشاشة الكامل فوق البطاقتين */
+    #plans h2, #plans > p {
+        grid-column: 1 / -1;
+    }
+
+    #plans article {
+        padding: 16px 12px;
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between; /* يبقي زر الواتساب في أسفل البطاقتين على نفس المستوى */
+    }
+
+    #plans article h3 {
+        font-size: 1rem;
+        margin-bottom: 8px;
+    }
+
+    /* تضبيط حجم السعر (350k / 250k) ليناسب العرض الثنائي */
+    #plans article p strong span {
+        font-size: 0.75rem;
+        color: var(--light-gray);
+        font-weight: normal;
+    }
+
+    /* تصغير قائمة المزايا قليلاً لتكون مريحة للقراءة */
+    #plans ul {
+        margin-bottom: 15px;
+    }
+
+    #plans ul li {
+        font-size: 0.82rem;
+        padding: 4px 0;
+        border-bottom: none; /* إزالة الخطوط الفاصلة لتقليل الازدحام البصري */
+    }
+
+    /* تضبيط زر الواتساب داخل بطاقة الاشتراك */
+    #plans article a {
+        padding: 10px 6px;
+        font-size: 0.78rem;
+    }
+    
+        /* ======================================================================
+       تصغير وتنسيق الأقسام الثلاثة الأخيرة (الصور، الآراء، التواصل) على الموبايل فقط
+       ====================================================================== */
+
+    /* 1. شريط صور النادي (عرض صورتين بجانب بعضهما بحجم مدمج) */
+    #gallery .gallery-header {
+        margin-bottom: 15px;
+    }
+
+    .slider-controls button {
+        width: 34px;
+        height: 34px;
+        font-size: 1.2rem;
+    }
+
+    .gallery-slider {
+        gap: 12px;
+    }
+
+    .gallery-slider figure {
+        flex: 0 0 46%; /* يعرض صورتين بجانب بعضهما مع طرف الثالثة */
+        border-radius: 8px;
+    }
+
+    .gallery-slider figure img {
+        height: 115px;
+    }
+
+    .gallery-slider figcaption {
+        padding: 8px;
+        font-size: 0.8rem;
+    }
+
+    /* 2. تصغير نموذج الـ Feedback وجعل حقلي الاسم والرقم الوطني بجانب بعضهما */
+    .feedback-form {
+        padding: 15px 12px;
+        margin-bottom: 20px;
+    }
+
+    .feedback-form .input-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+
+    .feedback-form .input-group {
+        min-width: 0;
+    }
+
+    .feedback-form label {
+        font-size: 0.78rem;
+        margin-bottom: 4px;
+    }
+
+    .feedback-form input,
+    .feedback-form select,
+    .feedback-form textarea {
+        padding: 8px 10px;
+        font-size: 0.82rem;
+        margin-bottom: 8px;
+    }
+
+    .feedback-form textarea {
+        max-height: 65px;
+    }
+
+    .feedback-form button {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+
+    /* جعل بطاقات التعليقات كل اثنتين بجانب بعضهما (2 × 2) مثل المدربين والكلاسات */
+    .reviews-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .review-card {
+        padding: 12px 10px;
+        border-radius: 8px;
+        min-width: 0;
+    }
+
+    .review-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin-bottom: 6px;
+    }
+
+    .review-author {
+        font-size: 0.85rem;
+    }
+
+    .verified-badge {
+        font-size: 0.62rem;
+        padding: 2px 6px;
+    }
+
+    .review-stars {
+        font-size: 0.75rem;
+        margin-bottom: 6px;
+    }
+
+    .review-text {
+        font-size: 0.76rem;
+        line-height: 1.45;
+    }
+
+    .load-more-btn {
+        padding: 8px 18px;
+        font-size: 0.8rem;
+    }
+
+    /* 3. تصغير وتضبيط قسم Contact & Location في أسفل الموبايل */
+    footer, #contact {
+        padding: 25px 5%;
+    }
+
+    footer h2, #contact h2, #contact h4 {
+        font-size: 1.15rem;
+        margin-bottom: 10px;
+    }
+
+    footer p, #contact p {
+        font-size: 0.82rem;
+        margin-bottom: 8px;
+        line-height: 1.5;
+    }
+
+    footer a, #contact a {
+        padding: 10px 14px;
+        font-size: 0.8rem;
+        margin-top: 8px;
+    }
+
+        /* ======================================================================
+       تصغير وتنسيق قسم فحص الاشتراك (#tracker) على الموبايل فقط
+       ====================================================================== */
+    #tracker form {
+        padding: 15px 12px;
+        margin-bottom: 20px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* وضع الاسم والرقم الوطني بجانب بعضهما */
+        gap: 10px;
+    }
+
+    #tracker form > div {
+        min-width: 0;
+    }
+
+    #tracker label {
+        font-size: 0.78rem;
+        margin-bottom: 4px;
+    }
+
+    #tracker input {
+        padding: 8px 10px;
+        font-size: 0.82rem;
+    }
+
+    /* جعل زر البحث يأخذ العرض الكامل تحت الحقلين */
+    #tracker button {
+        grid-column: 1 / -1;
+        padding: 10px;
+        font-size: 0.85rem;
+        margin-top: 2px;
+    }
+
+        /* إظهار جدول الاشتراك كاملاً بعرض شاشة الموبايل بدون تمرير أفقي */
+    #tracker table {
+        width: 100%;
+        min-width: 0;          /* إلغاء أي عرض أدنى يسبب التمرير */
+        table-layout: fixed;   /* توزيع الأعمدة الخمسة بالتساوي داخل عرض الشاشة */
+    }
+
+    #tracker th, #tracker td {
+        padding: 7px 2px;      /* تقليل الهوامش الجانبية لأقصى حد */
+        font-size: 0.62rem;    /* تصغير الخط ليتسع لجميع الأعمدة بوضوح */
+        word-wrap: break-word; /* السماح بالتفاف الكلمات الطويلة لسطر ثانٍ */
+        white-space: normal;   /* إلغاء منع الالتفاف */
+        text-align: center;
+    }
+
+    /* ==========================================================================
+   حل مشكلة تعليق اللون بعد الضغط على جميع أزرار الموقع في الموبايل
+   ========================================================================== */
+ @media (hover: none) {
+    /* 1. أزرار القائمة العلوية */
+    #mainNav ul li a:hover,
+    #mainNav ul li a:focus {
+        color: var(--white) !important;
+        background-color: var(--dark-gray) !important;
+    }
+    #mainNav ul li a:active {
+        color: var(--red) !important;
+        background-color: rgba(200, 30, 30, 0.2) !important;
+    }
+
+    /* 2. أزرار قسم الترحيب (Home) */
+    #home p:last-child a:first-child:hover,
+    #home p:last-child a:first-child:focus {
+        background-color: var(--red) !important;
+        color: var(--white) !important;
+    }
+    #home p:last-child a:first-child:active {
+        background-color: var(--red-hover) !important;
+    }
+
+    #home p:last-child a:last-child:hover,
+    #home p:last-child a:last-child:focus {
+        background-color: rgba(15, 15, 15, 0.6) !important;
+        color: var(--white) !important;
+    }
+    #home p:last-child a:last-child:active {
+        background-color: var(--white) !important;
+        color: var(--black) !important;
+    }
+
+    /* 3. جميع الأزرار الحمراء (فحص الاشتراك، باقات الاشتراك، إرسال التقييم، الخرائط) */
+    #tracker button:hover,
+    #tracker button:focus,
+    #plans article a:hover,
+    #plans article a:focus,
+    .feedback-form button:hover,
+    .feedback-form button:focus,
+    .map-btn:hover,
+    .map-btn:focus {
+        background-color: var(--red) !important;
+        color: var(--white) !important;
+    }
+
+    #tracker button:active,
+    #plans article a:active,
+    .feedback-form button:active,
+    .map-btn:active {
+        background-color: var(--red-hover) !important;
+        transform: scale(0.97);
+    }
+
+    /* 4. أسهم تمرير صور النادي (< >) */
+    .slider-controls button:hover,
+    .slider-controls button:focus {
+        background-color: var(--dark-gray) !important;
+        color: var(--white) !important;
+        border-color: var(--border) !important;
+    }
+    .slider-controls button:active {
+        background-color: var(--red) !important;
+        border-color: var(--red) !important;
+    }
+
+    /* 5. زر عرض المزيد من التعليقات (Show All Reviews) */
+    .load-more-btn:hover,
+    .load-more-btn:focus {
+        background-color: transparent !important;
+        color: var(--white) !important;
+    }
+    .load-more-btn:active {
+        background-color: var(--red) !important;
+    }
+ }
+}
+
+
+/* ==========================================================================
+   تنسيق زر الترجمة ودعم اتجاه اللغة العربية (RTL)
+   ========================================================================== */
+.lang-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #222222 0%, var(--dark-gray) 100%);
+    color: var(--white);
+    border: 1.5px solid var(--red);
+    padding: 6px 14px;
+    border-radius: 20px; /* شكل كبسولة عصري متناسق مع أيقونة الواتساب الدائرية */
+    font-weight: bold;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* تكبير زر الترجمة قليلاً على شاشة اللابتوب ليتناسب مع حجم الشاشة */
+@media (min-width: 851px) {
+    .lang-btn {
+        padding: 8px 18px;
+        font-size: 0.95rem;
+        border-radius: 22px;
+        min-height: 38px;
+    }
+}
+
+/* تأثير تفاعلي فخم عند تمرير الفأرة على اللابتوب فقط */
+@media (hover: hover) {
+    .lang-btn:hover {
+        background: var(--red);
+        border-color: var(--red);
+        color: var(--white);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(200, 30, 30, 0.45);
+    }
+}
+
+/* تأثير الضغطة اللحظية على الموبايل واللابتوب (يعود فوراً بعد اللمس) */
+.lang-btn:active {
+    transform: scale(0.93);
+    background: var(--red-hover);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.lang-btn:active {
+    background-color: var(--red);
+}
+
+/* تعديلات اتجاه الصفحة عند التبديل إلى العربية (RTL) */
+html[dir="rtl"] body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+html[dir="rtl"] section h2 {
+    border-left: none;
+    border-right: 4px solid var(--red);
+    padding-left: 0;
+    padding-right: 14px;
+}
+
+html[dir="rtl"] .review-card {
+    border-left: 1px solid var(--border);
+    border-right: 4px solid var(--red);
+}
+
+html[dir="rtl"] .gallery-slider {
+    direction: ltr; /* يحافظ على سلاسة تمرير الصور بالأسهم بدون انعكاس */
+}
+
+/* الحفاظ على ترتيب أرقام الهاتف والإيميل الصحيح عند التحويل للعربية */
+html[dir="rtl"] #contact a[href^="tel:"],
+html[dir="rtl"] #contact a[href^="mailto:"],
+html[dir="rtl"] footer a[href^="tel:"],
+html[dir="rtl"] footer a[href^="mailto:"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+}
+
+ /* تنسيق زر ترجمة التعليق داخل بطاقات الآراء */
+.translate-review-btn {
+    background: transparent;
+    border: none;
+    color: var(--light-gray);
+    font-size: 0.78rem;
+    cursor: pointer;
+    padding: 4px 0 0 0;
+    margin-top: 6px;
+    text-decoration: underline;
+    display: inline-block;
+    transition: color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.translate-review-btn:hover,
+.translate-review-btn:active {
+    color: var(--red);
+}
+
+/* ==========================================================================
+   تقليل طول قسم الـ Home على شاشة الموبايل فقط
+   ========================================================================== */
+@media (max-width: 850px) {
+    #home {
+        min-height: auto !important;
+        height: auto !important;
+        padding: 45px 20px 35px 20px !important;
+    }
+
+    #home h2 {
+        margin-bottom: 12px !important;
+        font-size: 1.55rem !important;
+    }
+
+    #home p {
+        margin-bottom: 18px !important;
+    }
+
+    #home p:last-child {
+        margin-bottom: 0 !important;
+    }
+}
+
+/* ==========================================================================
+   شريط اختيار التقييم المنسدل: (أسود، وعند الاختيار أحمر)
+   ========================================================================== */
+.custom-select-wrapper {
+    position: relative;
+    width: 100%;
+    user-select: none;
+}
+
+/* الشريط الرئيسي المغلق: أسود ناعم بدون وراثة تنسيق زر الإرسال */
+.feedback-form .custom-select-trigger,
+.feedback-form .custom-select-trigger:hover,
+.feedback-form .custom-select-trigger:focus {
+    width: 100% !important;
+    background-color: #0d0d0d !important;
+    color: var(--white) !important;
+    border: 1px solid #2c2c2c !important;
+    border-radius: 8px !important;
+    padding: 10px 12px !important;
+    font-size: 0.9rem !important;
+    font-weight: normal !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* عند فتح القائمة يصبح الإطار أحمر ناعماً */
+.feedback-form .custom-select-wrapper.open .custom-select-trigger {
+    border-color: var(--red) !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.custom-select-arrow {
+    font-size: 0.65rem;
+    color: var(--light-gray);
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.custom-select-wrapper.open .custom-select-arrow {
+    transform: rotate(180deg);
+    color: var(--red);
+}
+
+/* القائمة المنسدلة المفتوحة: خلفية سوداء ناعمة */
+.custom-select-options {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #0d0d0d !important;
+    border: 1px solid var(--red);
+    border-top: none;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    z-index: 999;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+}
+
+.custom-select-wrapper.open .custom-select-options {
+    display: block;
+}
+
+/* عناصر القائمة */
+.custom-select-options li {
+    padding: 9px 12px;
+    font-size: 0.88rem;
+    background-color: #0d0d0d;
+    color: var(--white);
+    cursor: pointer;
+    border-bottom: 1px solid #1d1d1d;
+    transition: background-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.custom-select-options li:last-child {
+    border-bottom: none;
+}
+
+@media (hover: hover) {
+    .custom-select-options li:hover {
+        background-color: var(--red);
+        color: var(--white);
+    }
+}
+
+/* عند الضغط أو الاختيار الفعلي: يصبح باللون الأحمر */
+.custom-select-options li:active,
+.custom-select-options li.selected {
+    background-color: var(--red) !important;
+    color: var(--white) !important;
+    font-weight: bold;
+}
+
+/* تنعيم وتصغير القائمة على الموبايل لتظهر في سطر واحد بدون انقسام */
+@media (max-width: 850px) {
+    .feedback-form .custom-select-trigger,
+    .feedback-form .custom-select-trigger:hover,
+    .feedback-form .custom-select-trigger:focus {
+        padding: 8px 10px !important;
+        font-size: 0.76rem !important;
+        border-radius: 6px !important;
+    }
+
+    #ratingSelectedText {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .custom-select-options {
+        min-width: max-content; /* تتسع تلقائياً لعرض النص في سطر واحد أنيق */
+        width: 100%;
+    }
+
+    .custom-select-options li {
+        padding: 8px 10px;
+        font-size: 0.76rem;
+        white-space: nowrap;
+    }
+ }
+
+   /* ==========================================================================
+   تلوين خيار التقييم عند تمرير الفأرة فقط على اللابتوب (بدون إبقاء التحديد السابق)
+   ========================================================================== */
+    @media (hover: hover) and (min-width: 851px) {
+      /* إلغاء اللون الأحمر الدائم عن الاختيار السابق على اللابتوب */
+     .custom-select-options li.selected {
+        background-color: #0d0d0d !important;
+        color: var(--white) !important;
+        font-weight: normal !important;
+     }
+
+     /* يتلوّن بالأحمر فقط السطر الذي تقف عليه الفأرة حالياً */
+     .custom-select-options li:hover,
+     .custom-select-options li.selected:hover {
+        background-color: var(--red) !important;
+        color: var(--white) !important;
+        font-weight: bold !important;
+     }
+    }
+
+    /* توحيد تدرج وظل اللون الأحمر الهادئ في الأزرار */
+ @media (hover: hover) {
+    .lang-btn:hover {
+        box-shadow: 0 4px 12px rgba(168, 36, 36, 0.35) !important;
+    }
+ }
+
+
+ /* ==================== [ADDON 1: START - CALCULATOR STYLES] ==================== */
+.calc-box {
+    background-color: var(--dark-gray);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--red);
+    border-radius: 10px;
+    padding: 25px;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.calc-box input[type="number"] {
+    width: 100%;
+    background-color: #0d0d0d;
+    color: var(--white);
+    border: 1px solid #2c2c2c;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease;
+}
+
+.calc-box input[type="number"]:focus {
+    outline: none;
+    border-color: var(--red);
+}
+
+/* تنسيق القوائم المنسدلة داخل الحاسبة بنفس مبدأ قائمة التقييمات */
+.calc-box .custom-select-trigger,
+.calc-box .custom-select-trigger:hover,
+.calc-box .custom-select-trigger:focus {
+    width: 100% !important;
+    background-color: #0d0d0d !important;
+    color: var(--white) !important;
+    border: 1px solid #2c2c2c !important;
+    border-radius: 8px !important;
+    padding: 10px 12px !important;
+    font-size: 0.9rem !important;
+    font-weight: normal !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.calc-box .custom-select-wrapper.open .custom-select-trigger {
+    border-color: var(--red) !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.calc-box .selected-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* زر Calculate الملون والتفاعلي */
+.calc-submit-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px 20px;
+    background: linear-gradient(135deg, var(--red) 0%, #7a1818 100%);
+    color: var(--white);
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(168, 36, 36, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+    .calc-submit-btn:hover {
+        background: linear-gradient(135deg, #c22b2b 0%, var(--red) 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(168, 36, 36, 0.55);
+    }
+}
+
+.calc-submit-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 6px rgba(168, 36, 36, 0.4);
+}
+
+/* صندوق النتائج */
+.calc-results {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    text-align: center;
+}
+
+.calc-res-item {
+    background-color: #0d0d0d;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #252525;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.calc-res-label { color: var(--light-gray); font-size: 0.85rem; }
+.calc-res-num { color: var(--red); font-size: 1.6rem; }
+.calc-res-badge { font-size: 0.85rem; color: var(--white); font-weight: bold; }
+
+/* تنعيم الحاسبة على الموبايل */
+@media (max-width: 850px) {
+    .calc-box { padding: 18px 15px; }
+    .calc-box .custom-select-trigger,
+    .calc-box .custom-select-trigger:hover,
+    .calc-box .custom-select-trigger:focus,
+    .calc-box input[type="number"] {
+        padding: 8px 10px !important;
+        font-size: 0.82rem !important;
+        border-radius: 6px !important;
+    }
+    .calc-submit-btn {
+        padding: 11px 16px;
+        font-size: 0.9rem;
+    }
+}
+/* منع خروج القوائم وحقول الإدخال عن حدود الإطار على الموبايل */
+#fitness-calc .calc-grid > .form-group {
+    min-width: 0;
+    width: 100%;
+}
+
+#fitness-calc .custom-select-wrapper,
+#fitness-calc .custom-select-trigger {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* ==========================================================================
+   تنظيم التعليقات بشكل مضغوط ورفيع (تعليقان فقط في سطرين لكل تعليق)
+   ========================================================================== */
+#reviewsList.reviews-grid,
+#reviewsList {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    max-width: 850px;
+    margin: 0 auto;
+    background-color: var(--dark-gray);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px 16px !important;
+}
+
+#reviewsList .review-card {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #262626 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 10px 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px 10px !important;
+    text-align: start !important;
+}
+
+#reviewsList .review-card:last-child {
+    border-bottom: none !important;
+}
+
+/* السطر الأول: الاسم + شارة التوثيق بجانب بعضهما */
+#reviewsList .review-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    margin: 0 !important;
+}
+
+#reviewsList .review-author {
+    font-size: 0.9rem !important;
+    font-weight: bold !important;
+    color: var(--white) !important;
+}
+
+#reviewsList .verified-badge {
+    font-size: 0.7rem !important;
+    padding: 2px 7px !important;
+}
+
+/* النجوم على يسار أو يمين السطر الأول */
+#reviewsList .review-stars {
+    font-size: 0.8rem !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+}
+
+/* السطر الثاني: نص التعليق يملأ المساحة وبجانبه زر الترجمة */
+#reviewsList .review-text {
+    flex: 1 1 70% !important;
+    font-size: 0.86rem !important;
+    color: #dcdcdc !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+}
+
+#reviewsList .translate-review-btn {
+    padding: 2px 8px !important;
+    font-size: 0.72rem !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+/* ضغط إضافي على الموبايل ليكون الصندوق صغيراً وأنيقاً */
+@media (max-width: 850px) {
+    #reviewsList.reviews-grid,
+    #reviewsList {
+        padding: 2px 12px !important;
+    }
+    #reviewsList .review-card {
+        padding: 8px 0 !important;
+        gap: 4px 8px !important;
+    }
+    #reviewsList .review-author {
+        font-size: 0.82rem !important;
+    }
+    #reviewsList .verified-badge {
+        font-size: 0.65rem !important;
+        padding: 1px 5px !important;
+    }
+    #reviewsList .review-stars {
+        font-size: 0.72rem !important;
+    }
+    #reviewsList .review-text {
+        flex: 1 1 65% !important;
+        font-size: 0.8rem !important;
+    }
+}
+
+/* ==========================================================================
+   توحيد ترتيب عناصر التعليق على اللابتوب ليطابق ترتيب الموبايل تماماً
+   ========================================================================== */
+@media (min-width: 851px) {
+    #reviewsList.reviews-grid,
+    #reviewsList {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 8px 24px !important;
+    }
+
+    #reviewsList .review-card {
+        padding: 15px 0 !important;
+        gap: 10px 14px !important;
+    }
+
+    /* السطر الأول: الاسم وشارة التوثيق على طرف، والنجوم على الطرف المقابل */
+    #reviewsList .review-header {
+        flex: 1 1 auto !important;
+    }
+
+    #reviewsList .review-stars {
+        margin-inline-start: auto !important;
+        font-size: 0.95rem !important;
+    }
+
+    /* إجبار نص التعليق على النزول للسطر الثاني دائماً مثل الموبايل */
+    #reviewsList .review-text {
+        flex: 1 1 calc(100% - 110px) !important;
+        font-size: 1rem !important;
+        line-height: 1.6 !important;
+    }
+
+    #reviewsList .review-author {
+        font-size: 1.05rem !important;
+    }
+
+    #reviewsList .verified-badge {
+        font-size: 0.78rem !important;
+        padding: 3px 9px !important;
+    }
+
+    #reviewsList .translate-review-btn {
+        font-size: 0.82rem !important;
+        padding: 4px 10px !important;
+    }
+}
+
+/* تنسيق الحلقات الدائرية المتشكلة من العدم بألوان الموقع الهادئة */
+.ring-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 6px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+    fill: transparent;
+    stroke: #1f1f1f;
+    stroke-width: 9;
+}
+
+.progress-ring-fill {
+    fill: transparent;
+    stroke: var(--red);
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-dasharray: 314.16;
+    stroke-dashoffset: 314.16;
+    filter: drop-shadow(0 0 6px rgba(168, 36, 36, 0.45));
+}
+
+.ring-center-text {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.ring-center-text .calc-res-num {
+    font-size: 1.35rem !important;
+    color: var(--white) !important;
+    line-height: 1.1;
+}
+
+.ring-unit {
+    font-size: 0.72rem;
+    color: var(--light-gray);
+    margin-top: 2px;
+}
+
+/* إخفاء النتيجة النهائية أثناء دوران الدائرة ثم إظهارها بنعومة في النهاية */
+.result-reveal-badge {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    color: var(--red) !important;
+}
+
+.result-reveal-badge.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 850px) {
+    .ring-wrapper {
+        width: 100px;
+        height: 100px;
+    }
+    .progress-ring {
+        width: 100px;
+        height: 100px;
+    }
+    .ring-center-text .calc-res-num {
+        font-size: 1.12rem !important;
+    }
+}
+/* ==================== [ADDON 1: END - CALCULATOR STYLES] ==================== */
+
+
+/* ==========================================================================
+   تقصير طول قسمي السعرات الحرارية والتقييمات على شاشة الموبايل فقط
+   ========================================================================== */
+@media (max-width: 850px) {
+    /* 1. تقليل الهوامش الداخلية والخارجية للقسمين */
+    #fitness-calc,
+    #feedback {
+        padding-top: 28px !important;
+        padding-bottom: 28px !important;
+    }
+
+    #fitness-calc .section-title,
+    #feedback .section-title {
+        margin-bottom: 6px !important;
+        font-size: 1.35rem !important;
+    }
+
+    #fitness-calc .section-subtitle,
+    #feedback .section-subtitle {
+        margin-bottom: 14px !important;
+        font-size: 0.82rem !important;
+    }
+
+    /* 2. ضغط حقول حاسبة السعرات في عمودين على الموبايل لتوفير نصف الطول */
+    #fitness-calc .calc-box {
+        padding: 14px 12px !important;
+    }
+
+    #fitness-calc .calc-grid {
+        grid-template-columns: 1fr 1fr !important; /* عمودان متجاوران على الموبايل */
+        gap: 10px !important;
+    }
+
+    #fitness-calc .form-group {
+        margin-bottom: 0 !important;
+    }
+
+    #fitness-calc label {
+        font-size: 0.78rem !important;
+        margin-bottom: 4px !important;
+    }
+
+    #fitness-calc .calc-submit-btn {
+        margin-top: 12px !important;
+        padding: 9px 14px !important;
+        font-size: 0.85rem !important;
+    }
+
+    #fitness-calc .calc-results {
+        margin-top: 12px !important;
+        padding-top: 12px !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+    }
+
+    #fitness-calc .calc-res-item {
+        padding: 10px 8px !important;
+    }
+
+    #fitness-calc .calc-res-num {
+        font-size: 1.25rem !important;
+    }
+
+    /* 3. تقصير طول نموذج وبطاقات التقييمات (Feedback) على الموبايل */
+    #feedback .feedback-form {
+        padding: 14px 12px !important;
+        margin-bottom: 16px !important;
+    }
+
+    #feedback .form-group {
+        margin-bottom: 10px !important;
+    }
+
+    #feedback label {
+        font-size: 0.8rem !important;
+        margin-bottom: 4px !important;
+    }
+
+    #feedback input,
+    #feedback textarea {
+        padding: 8px 10px !important;
+        font-size: 0.84rem !important;
+    }
+
+    #feedback textarea {
+        min-height: 62px !important;
+        height: 62px !important;
+    }
+
+    #feedback .review-card {
+        padding: 12px !important;
+    }
+}
+
+/* ==========================================================================
+    تصميم بطاقات الباقات + تنسيق السلايدر والأسهم
+   ========================================================================== */
+.plans-slider-wrapper {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+}
+
+.plans-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 8px 4px;
+    width: 100%;
+}
+
+.plans-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* تصميم البطاقة الفخم القديم (خلفية داكنة، إطار، وخط علوي أحمر) */
+.plan-slide {
+    flex: 0 0 calc(50% - 10px);
+    min-width: calc(50% - 10px);
+    background-color: var(--dark-gray) !important;
+    border: 1px solid var(--border) !important;
+    border-top: 3px solid var(--red) !important;
+    border-radius: 10px !important;
+    padding: 25px !important;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+@media (hover: hover) {
+    .plan-slide:hover {
+        transform: translateY(-4px);
+        border-color: var(--red) !important;
+    }
+}
+
+.plan-slide h3 {
+    color: var(--white) !important;
+    font-size: 1.35rem !important;
+    margin: 0 0 10px 0 !important;
+}
+
+.plan-slide .price-tag {
+    color: var(--red) !important;
+    font-size: 1.85rem !important;
+    font-weight: bold !important;
+    margin-bottom: 14px !important;
+}
+
+.plan-slide .price-tag span {
+    font-size: 0.95rem !important;
+    color: var(--light-gray) !important;
+    font-weight: normal !important;
+}
+
+.plan-slide .old-price {
+    color: var(--light-gray) !important;
+    font-size: 0.88rem !important;
+    text-decoration: line-through !important;
+    margin: -10px 0 14px 0 !important;
+    opacity: 0.75;
+}
+
+.plan-slide .plan-features {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 0 20px 0 !important;
+}
+
+.plan-slide .plan-features li {
+    color: var(--light-gray) !important;
+    padding: 6px 0 !important;
+    font-size: 0.95rem !important;
+    border-bottom: 1px solid #222 !important;
+}
+
+.plan-slide .plan-features li:last-child {
+    border-bottom: none !important;
+}
+
+/* زر Inquire Now الأحمر العريض داخل البطاقة */
+.plan-slide .btn-primary {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    background-color: var(--red) !important;
+    color: var(--white) !important;
+    padding: 12px 18px !important;
+    border-radius: 6px !important;
+    font-weight: bold !important;
+    text-decoration: none !important;
+    transition: background-color 0.2s ease !important;
+}
+
+@media (hover: hover) {
+    .plan-slide .btn-primary:hover {
+        background-color: var(--red-hover) !important;
+    }
+}
+
+/* شارة الحسم الحمراء في زاوية البطاقة */
+.discount-badge {
+    position: absolute;
+    top: 15px;
+    inset-inline-end: 15px;
+    background: linear-gradient(135deg, var(--red) 0%, #7a1818 100%);
+    color: var(--white);
+    font-size: 0.78rem;
+    font-weight: bold;
+    padding: 4px 11px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 8px rgba(168, 36, 36, 0.45);
+}
+
+/* أسهم التمرير الدائرية على جانبي السلايدر */
+.plans-slider-wrapper .slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background-color: rgba(18, 18, 18, 0.9) !important;
+    color: var(--white) !important;
+    border: 1px solid var(--red) !important;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) {
+    .plans-slider-wrapper .slider-btn:hover {
+        background-color: var(--red) !important;
+    }
+}
+
+.plans-slider-wrapper .prev-btn {
+    left: 6px;
+}
+
+.plans-slider-wrapper .next-btn {
+    right: 6px;
+}
+
+/* على الموبايل: بطاقة واحدة واضحة في كل مرة */
+@media (max-width: 850px) {
+    .plan-slide {
+        flex: 0 0 88%;
+        min-width: 88%;
+        padding: 18px !important;
+    }
+    .plan-slide h3 { font-size: 1.15rem !important; }
+    .plan-slide .price-tag { font-size: 1.5rem !important; }
+    .plans-slider-wrapper .slider-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 1.25rem;
+    }
+}
+
+/* 1. ترك مساحة كافية لشارة الحسم على طرف العنوان ومنع أي تداخل */
+.plan-slide h3 {
+    padding-inline-end: 82px !important;
+    line-height: 1.35 !important;
+}
+
+/* 2. نقل أسهم السلايدر إلى أعلى البطاقات (فوق الإطار) لكي لا تغطي أي نص داخل البطاقة */
+.plans-slider-wrapper {
+    padding-top: 44px !important;
+}
+
+.plans-slider-wrapper .slider-btn {
+    top: 4px !important;
+    transform: none !important;
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 1.3rem !important;
+}
+
+.plans-slider-wrapper .prev-btn {
+    left: auto !important;
+    right: 46px !important;
+}
+
+.plans-slider-wrapper .next-btn {
+    right: 4px !important;
+}
+
+/* عكس مكان الأسهم تلقائياً عند التبديل للعربية (RTL) */
+html[dir="rtl"] .plans-slider-wrapper .prev-btn {
+    right: auto !important;
+    left: 46px !important;
+}
+
+html[dir="rtl"] .plans-slider-wrapper .next-btn {
+    right: auto !important;
+    left: 4px !important;
+}
+
+@media (max-width: 850px) {
+    .plan-slide h3 {
+        padding-inline-end: 74px !important;
+        font-size: 1.05rem !important;
+    }
+    .plans-slider-wrapper {
+        padding-top: 40px !important;
+    }
+    .plans-slider-wrapper .slider-btn {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 1.15rem !important;
+    }
+    .plans-slider-wrapper .prev-btn {
+        right: 40px !important;
+    }
+    html[dir="rtl"] .plans-slider-wrapper .prev-btn {
+        left: 40px !important;
+    }
+}
+
+/* ==========================================================================
+   جعل عنوان الباقة ومدتها في سطر واحد على الموبايل فقط
+   ========================================================================== */
+@media (max-width: 850px) {
+    .plan-slide h3 {
+        font-size: 0.92rem !important;
+        padding-inline-end: 66px !important;
+        white-space: nowrap !important;
+    }
+
+    .discount-badge {
+        font-size: 0.66rem !important;
+        padding: 3px 7px !important;
+        top: 16px !important;
+        inset-inline-end: 10px !important;
+    }
+}

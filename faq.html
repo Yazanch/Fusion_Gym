@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Fusion Gym Damascus</title>
+    <link rel="stylesheet" href="style.css">
+        <style>
+        section.faq-container {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 40px 5% !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            box-sizing: border-box !important;
+        }
+        .faq-item {
+            background-color: var(--dark-gray);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            transition: border-color 0.25s ease;
+        }
+        .faq-item.active {
+            border-color: var(--red);
+        }
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--white);
+            padding: 18px 24px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            text-align: start;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .faq-icon {
+            color: var(--red);
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: transform 0.25s ease;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 24px;
+            color: var(--light-gray);
+            font-size: 1.05rem;
+            line-height: 1.75;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 280px;
+            padding: 0 24px 20px 24px;
+        }
+        .back-home-wrap {
+            text-align: center;
+            margin-top: 32px;
+        }
+        .faq-back-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--red) 0%, #7a1818 100%);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.92rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        @media (hover: hover) {
+            .faq-back-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(168, 36, 36, 0.45);
+            }
+        }
+        /* الحفاظ على الحجم المدمج والمريح على شاشة الموبايل */
+        @media (max-width: 850px) {
+            .faq-container { width: 100%; margin: 22px auto; padding: 0 15px; }
+            .faq-question { padding: 13px 14px; font-size: 0.9rem; }
+            .faq-icon { font-size: 1.3rem; }
+            .faq-answer { padding: 0 14px; font-size: 0.84rem; line-height: 1.65; }
+            .faq-item.active .faq-answer { padding: 0 14px 14px 14px; }
+            .faq-back-btn { padding: 7px 12px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="fusion logo.jpg" alt="Fusion Gym Logo" class="logo-img">
+        <h1>FUSION GYM</h1>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <button id="faqLangBtn" class="lang-btn">عربي</button>
+        <a href="index.html" class="faq-back-btn" id="backTopBtn">← Back to Home</a>
+    </div>
+</header>
+
+<section class="faq-container">
+    <h2 class="section-title" id="faqTitle">Frequently Asked Questions</h2>
+    <p class="section-subtitle" id="faqSub">Everything you need to know before starting your fitness journey at Fusion Gym Damascus:</p>
+
+    <div id="faqList"></div>
+</section>
+
+<script>
+    const faqData = [
+     {
+            qEn: "Are there separate hours for Men and Women?",
+            aEn: "No, Fusion Gym is always mixed-gender during all operating hours, and there are no separate dedicated times for men or women.",
+            qAr: "هل يوجد أوقات مخصصة منفصلة للرجال والنساء؟",
+            aAr: "لا، أوقات النادي مختلطة دائماً طوال ساعات الدوام، ولا يوجد وقت مخصص منفصل للرجال أو للنساء."
+        },
+        {
+            qEn: "Can I freeze or pause my monthly subscription?",
+            aEn: "Yes, 3-month and 6-month subscriptions can be frozen for up to 15 days in case of travel or medical reasons. Monthly plans cannot be frozen.",
+            qAr: "هل يمكنني تجميد أو إيقاف اشتراكي مؤقتاً؟",
+            aAr: "نعم، يمكن تجميد اشتراكات الـ ٣ أشهر والـ ٦ أشهر لمدة تصل إلى ١٥ يوماً في حالات السفر أو الظروف الصحية، بينما الاشتراكات الشهرية غير قابلة للتجميد."
+        },
+        {
+            qEn: "Are side classes (Boxing, Zumba, Kickboxing) included in the Gym plan?",
+            aEn: "The standard Gym plan covers all weight machines and cardio equipment. Group side classes require a separate class pass or an All-Inclusive package.",
+            qAr: "هل الكلاسات الجانبية (الملاكمة، الزومبا، الكيك بوكسينغ) مشمولة باشتراك الصالة؟",
+            aAr: "اشتراك الصالة الأساسي يشمل جميع أجهزة الحديد والكارديو، أما الكلاسات الجماعية فلها اشتراك مخصص أو باقة شاملة."
+        },
+        {
+            qEn: "Do you provide lockers, showers, and custom workout programs?",
+            aEn: "Yes! All memberships include free access to lockers, hot showers, and a customized beginner workout plan designed by our certified trainers.",
+            qAr: "هل يتوفر خزائن وحمامات وبرنامج تدريبي للمبتدئين؟",
+            aAr: "نعم بالتأكيد، جميع الاشتراكات تشمل استخدام الخزائن والحمامات مجاناً، بالإضافة إلى برنامج تدريبي مخصص يصممه لك مدربونا المعتمدون."
+        },
+        {
+            qEn: "How can I check my remaining subscription days?",
+            aEn: "You can check your exact start date, end date, and remaining days anytime from the 'My Subscription' section on the home page using your Name and National ID.",
+            qAr: "كيف يمكنني معرفة الأيام المتبقية في اشتراكي؟",
+            aAr: "يمكنك فحص تاريخ البداية والنهاية والأيام المتبقية في أي وقت من قسم (اشتراكي) في الصفحة الرئيسية باستخدام الاسم والرقم الوطني."
+        }
+    ];
+
+    let lang = "en";
+    const faqList = document.getElementById("faqList");
+    const langBtn = document.getElementById("faqLangBtn");
+
+    function renderFaq() {
+        faqList.innerHTML = "";
+        faqData.forEach(item => {
+            const div = document.createElement("div");
+            div.className = "faq-item";
+            div.innerHTML = `
+                <button type="button" class="faq-question">
+                    <span>${lang === "ar" ? item.qAr : item.qEn}</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">${lang === "ar" ? item.aAr : item.aEn}</div>
+            `;
+            div.querySelector(".faq-question").addEventListener("click", () => {
+                div.classList.toggle("active");
+            });
+            faqList.appendChild(div);
+        });
+
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document.documentElement.lang = lang;
+        langBtn.textContent = lang === "ar" ? "EN" : "عربي";
+        document.getElementById("faqTitle").textContent = lang === "ar" ? "الأسئلة الأكثر شيوعاً" : "Frequently Asked Questions";
+        document.getElementById("faqSub").textContent = lang === "ar" ? "كل ما تحتاج معرفته قبل بدء رحلتك الرياضية في نادي فيوجن جيم دمشق:" : "Everything you need to know before starting your fitness journey at Fusion Gym Damascus:";
+        document.getElementById("backTopBtn").textContent = lang === "ar" ? "العودة للرئيسية ←" : "← Back to Home";
+        document.getElementById("backBottomBtn").textContent = lang === "ar" ? "العودة إلى الصفحة الرئيسية" : "Return to Main Page";
+    }
+
+    langBtn.addEventListener("click", () => {
+        lang = lang === "en" ? "ar" : "en";
+        renderFaq();
+    });
+
+    renderFaq();
+</script>
+</body>
+</html>

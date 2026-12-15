@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fusion Gym | Damascus</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js?v=3"></script>
+</head>
+<body>
+                            <!--==========1. HEADER NAVIGATION===========-->
+
+    <header>
+        <div class="header-top">
+            <a href="#home" class="brand-logo">
+                <img src="fusion logo.jpg" alt="Fusion Gym Logo">
+                <h1>FUSION GYM</h1>
+            </a>
+
+            <div class="header-actions">
+                <button type="button" id="langToggleBtn" class="lang-btn">عربي</button>
+                <!-- [ADDON 2: FAQ BUTTON IN HEADER] -->
+                <a href="faq.html" class="lang-btn">FAQ</a>
+                <!-- زر القائمة للموبايل -->
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Menu">☰</button>
+            </div>
+        </div>
+
+        <nav id="mainNav">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#tracker">My Subscription</a></li>
+                <li><a href="#plans">Membership prices</a></li>
+                <li><a href="#classes">Side Classes</a></li>
+                <li><a href="#trainers">Our Trainers</a></li>
+                <li><a href="#gallery">Club Photos</a></li>
+                <li><a href="#feedback">Feedback</a></li>
+                <li><a href="#contact">Contact & Location</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+
+        <!-- ================= 2. HERO / WELCOME SECTION ================= -->
+        <section id="home">
+            <h2>Welcome to Fusion Gym - Damascus</h2>
+            <p>Build your strongest self with world-class equipment, certified trainers, and high-energy group classes.</p>
+            <p>
+                <a href="#prices">View Membership Plans</a> | 
+                <a href="#tracker">Check My Subscription Status</a>
+            </p>
+        </section>
+
+        <hr>
+
+                <!-- ================= 3. MEMBER SUBSCRIPTION TRACKER ================= -->
+        <section id="tracker">
+            <h2>Member Subscription Status</h2>
+            <p>Enter your Full Name and National ID to check your active subscription record:</p>
+
+            <!-- نموذج البحث بالاسم والرقم الوطني فقط -->
+            <form id="searchForm">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="memberName">Member Name:</label>
+                        <input type="text" id="memberName" name="memberName"  placeholder="Enter your Name">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="nationalId">National ID:</label>
+                        <input type="text" id="nationalId" name="nationalId"  placeholder="Enter 11-digit National ID">
+                    </div>
+                </div>
+
+                <button type="button" id="searchBtn">Search Subscription</button>
+            </form>
+
+            <!-- جدول عرض نتيجة البحث -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Start</th>
+                            <th>End</th>
+                            <th>Period</th>
+                            <th>Days</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>---</td>
+                            <td>---</td>
+                            <td>---</td>
+                            <td>---</td>
+                            <td>---</td>
+                            <td>---</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <hr>
+
+               <!-- ================= 4. MEMBERSHIP PLANS SECTION ================= -->
+        <section id="prices" class="container">
+         <h2 class="section-title">Membership Plans</h2>
+         <p class="section-subtitle">Flexible subscription plans for Men & Women with special discounts on 3 & 6 months:</p>
+
+         <div class="gallery-wrapper plans-slider-wrapper">
+         <button type="button" class="slider-btn prev-btn" id="plansPrevBtn" aria-label="Previous Plans">&#8249;</button>
+
+         <div class="plans-track" id="plansTrack">
+            <!-- 1. رجال - شهر واحد -->
+            <div class="price-card plan-slide">
+                <h3>Men's Plan (1 Month)</h3>
+                <div class="price-tag">350k SYP <span>/ Month</span></div>
+                <ul class="plan-features">
+                    <li>✓ Gym (without classes) & Cardio</li>
+                    <li>✓ Workout Program</li>
+                    <li>✓ Lockers & Showers</li>
+                </ul>
+                <a href="https://wa.me/0981025574" target="_blank" class="btn-primary">Inquire Now</a>
+            </div>
+
+            <!-- 2. نساء - شهر واحد -->
+            <div class="price-card plan-slide">
+                <h3>Women's Plan (1 Month)</h3>
+                <div class="price-tag">250k SYP <span>/ Month</span></div>
+                <ul class="plan-features">
+                    <li>✓ Gym (without classes) & Cardio</li>
+                    <li>✓ Workout Program</li>
+                    <li>✓ Lockers & Showers</li>
+                </ul>
+                <a href="https://wa.me/0981025574" target="_blank" class="btn-primary">Inquire Now</a>
+            </div>
+
+            <!-- 3. رجال - 3 أشهر (حسم 15%) -->
+            <div class="price-card plan-slide">
+                <span class="discount-badge">15% OFF</span>
+                <h3>Men's Plan (3 Months)</h3>
+                <div class="price-tag">892k SYP <span>/ 3 Months</span></div>
+                <ul class="plan-features">
+                    <li>✓ Gym (without classes) & Cardio</li>
+                    <li>✓ Workout Program</li>
+                    <li>✓ Lockers & Showers</li>
+                </ul>
+                <a href="https://wa.me/0981025574" target="_blank" class="btn-primary">Inquire Now</a>
+            </div>
+
+            <!-- 4. نساء - 3 أشهر (حسم 15%) -->
+            <div class="price-card plan-slide">
+                <span class="discount-badge">15% OFF</span>
+                <h3>Women's Plan (3 Months)</h3>
+                <div class="price-tag">637k SYP <span>/ 3 Months</span></div>
+                <ul class="plan-features">
+                    <li>✓ Gym (without classes) & Cardio</li>
+                    <li>✓ Workout Program</li>
+                    <li>✓ Lockers & Showers</li>
+                </ul>
+                <a href="https://wa.me/0981025574" target="_blank" class="btn-primary">Inquire Now</a>
+            </div>
+
+            <!-- 5. رجال - 6 أشهر (حسم 20%) -->
+            <div class="price-card plan-slide">
+                <span class="discount-badge">20% OFF</span>
+                <h3>Men's Plan (6 Months)</h3>
+                <div class="price-tag">1,680k SYP <span>/ 6 Months</span></div>
+                <ul class="plan-features">
+                    <li>✓ Gym (without classes) & Cardio</li>
+                    <li>✓ Workout Program</li>
+                    <li>✓ Lockers & Showers</li>
+                </ul>
+                <a href="https://wa.me/0981025574" target="_blank" class="btn-primary">Inquire Now</a>
+            </div>
+
+            <!-- 6. نساء - 6 أشهر (حسم 20%) -->
+            <div class="price-card plan-slide">
+                <span class="discount-badge">20% OFF</span>
+                <h3>Women's Plan (6 Months)</h3>
+                <div class="price-tag">1,200k SYP <span>/ 6 Months</span></div>
+                <ul class="plan-features">
+                    <li>✓ Gym (without classes) & Cardio</li>
+                    <li>✓ Workout Program</li>
+                    <li>✓ Lockers & Showers</li>
+                </ul>
+                <a href="https://wa.me/0981025574" target="_blank" class="btn-primary">Inquire Now</a>
+            </div>
+         </div>
+
+         <button type="button" class="slider-btn next-btn" id="plansNextBtn" aria-label="Next Plans">&#8250;</button>
+         </div>
+        </section>
+
+        <hr>
+
+        <!-- ================= 5. SIDE CLASSES SECTION ================= -->
+        <section id="classes">
+            <h2>Side Classes</h2>
+            <p>Specialized group classes available at Fusion Gym:</p>
+
+            <!-- Class 1: Kickboxing -->
+            <article>
+                <h3>1. Kickboxing</h3>
+                <img src="kickboxing img.jpg" alt="Kickboxing Class at Fusion Gym" width="300" height="200">
+                <p>High-intensity combat fitness combining kicks, punches, and cardio endurance.</p>
+                <p><strong>Schedule:</strong> Saturday, Monday, Wednesday at 6:00 PM</p>
+            </article>
+
+            <br>
+
+            <!-- Class 2: Zumba -->
+            <article>
+                <h3>2. Zumba</h3>
+                <img src="zumba img.jpg" alt="Zumba Class at Fusion Gym" width="300" height="200">
+                <p>Energetic dance fitness sessions designed to burn calories and boost stamina.</p>
+                <p><strong>Schedule:</strong> Sunday, Tuesday, Thursday at 5:00 PM</p>
+            </article>
+
+            <br>
+
+            <!-- Class 3: Boxing -->
+            <article>
+                <h3>3. Boxing</h3>
+                <img src="boxing img.jpg" alt="Boxing Class at Fusion Gym" width="300" height="200">
+                <p>Learn authentic boxing footwork, speed, power, and upper-body conditioning.</p>
+                <p><strong>Schedule:</strong> Saturday, Monday, Wednesday at 8:00 PM</p>
+            </article>
+
+            <br>
+
+            <!-- Class 4: Eastern Dancing -->
+            <article>
+                <h3>4. Eastern Dancing</h3>
+                <img src="eastren dance img.jpg" alt="Eastern Dancing Class at Fusion Gym" width="300" height="200">
+                <p>Rhythmic movement sessions focused on body flexibility, core strength, and grace.</p>
+                <p><strong>Schedule:</strong> Sunday, Tuesday at 4:00 PM</p>
+            </article>
+        </section>
+
+        <hr>
+
+        <!-- ================= 6. OUR TRAINERS SECTION ================= -->
+        <section id="trainers">
+            <h2>Our Trainers</h2>
+            <p>Meet the certified coaches at Fusion Gym:</p>
+
+            <!-- Trainer 1 -->
+            <article>
+                <img src="coach img1.jpg" alt="Coach Naseem Shaaboun" width="250" height="250">
+                <h3>Coach Naseem Shaaboun</h3>
+                <p><strong>Specialty:</strong> Bodybuilding & Sports Nutrition</p>
+                <p><strong>Experience:</strong> 8 Years</p>
+            </article>
+
+            <br>
+
+            <!-- Trainer 2 -->
+            <article>
+                <img src="coach img2.jpg" alt="Coach Sela Belly" width="250" height="250">
+                <h3>Coach Sela Belly</h3>
+                <p><strong>Specialty:</strong> Zumba, Eastern Dancing & Women's Fitness</p>
+                <p><strong>Experience:</strong> 6 Years</p>
+            </article>
+
+            <br>
+
+            <!-- Trainer 3 -->
+            <article>
+                <img src="coach img3.jpg" alt="Coach Ammar Al Zahabi" width="250" height="250">
+                <h3>Coach Ammar Al Zahabi</h3>
+                <p><strong>Specialty:</strong> Boxing & Kickboxing</p>
+                <p><strong>Experience:</strong> 10 Years</p>
+            </article>
+
+            <br>
+
+            <!-- Trainer 4 -->
+            <article>
+                <img src="coach img4.jpg" alt="Coach Ali Zahra" width="250" height="250">
+                <h3>Coach Ali Zahra</h3>
+                <p><strong>Specialty:</strong> Boxing</p>
+                <p><strong>Experience:</strong> 7 Years</p>
+            </article>
+
+            <hr>
+        </section>
+
+                <!-- ================= 7. CLUB PHOTOS (GALLERY SLIDER) ================= -->
+        <section id="gallery">
+            <div class="gallery-header">
+                <div>
+                    <h2>Club Photos</h2>
+                    <p>Take a tour inside Fusion Gym's training floors and equipment (Swipe or use arrows):</p>
+                </div>
+                <!-- أزرار الأسهم للتنقل -->
+                <div class="slider-controls">
+                    <button type="button" id="prevSlide" aria-label="Previous">‹</button>
+                    <button type="button" id="nextSlide" aria-label="Next">›</button>
+                </div>
+            </div>
+
+            <!-- شريط الصور القابل للسحب -->
+            <div class="gallery-slider" id="gallerySlider">
+                       <!-- صورك   -->
+                <figure>
+                    <img src="gym img1.jpg" alt="Image 1">
+                    <figcaption>Strength & Cable Machines</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="gym img2.jpg" alt="Image 2">
+                    <figcaption>Main Gym Floor</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="gym img3.jpg" alt="Image 3">
+                    <figcaption>Abs & Core Training Area</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="gym img4.jpg" alt="Image 4">
+                    <figcaption>Free Weights & Dumbbells</figcaption>
+                </figure>
+
+                <!-- صور إضافية تظهر عند السحب لليمين (ضع مسارات صور النادي الإضافية هنا) -->
+                <figure>
+                    <img src="gym img1.jpg" alt="Image 5">
+                    <figcaption>Strength & Cable Machines</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="gym img2.jpg" alt="Image 6">
+                    <figcaption>Main Gym Floor</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="gym img3.jpg" alt="Image 7">
+                    <figcaption>Abs & Core Training Area</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="gym img4.jpg" alt="Image 8">
+                    <figcaption>Free Weights & Dumbbells</figcaption>
+                </figure>
+            </div>
+        </section>
+
+
+
+        <!-- ==================== [ADDON 1: START - BMI & CALORIES CALCULATOR] ==================== -->
+<section id="fitness-calc" class="container">
+    <h2 class="section-title">Fitness & Calories Calculator</h2>
+    <p class="section-subtitle">Calculate your Body Mass Index (BMI) and daily calorie needs based on your goal:</p>
+
+    <div class="calc-box">
+        <div class="calc-grid">
+            <!-- الجنس -->
+            <div class="form-group">
+                <label>Gender:</label>
+                <div class="custom-select-wrapper calc-dropdown">
+                    <input type="hidden" id="calcGender" value="male">
+                    <button type="button" class="custom-select-trigger">
+                        <span class="selected-text">Male</span>
+                        <span class="custom-select-arrow">▼</span>
+                    </button>
+                    <ul class="custom-select-options">
+                        <li data-value="male" class="selected">Male</li>
+                        <li data-value="female">Female</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- العمر -->
+            <div class="form-group">
+                <label for="calcAge">Age (Years):</label>
+                <input type="number" id="calcAge" placeholder="e.g. 25" min="12" max="90">
+            </div>
+
+            <!-- الوزن -->
+            <div class="form-group">
+                <label for="calcWeight">Weight (kg):</label>
+                <input type="number" id="calcWeight" placeholder="e.g. 75" min="30" max="250">
+            </div>
+
+            <!-- الطول -->
+            <div class="form-group">
+                <label for="calcHeight">Height (cm):</label>
+                <input type="number" id="calcHeight" placeholder="e.g. 178" min="100" max="230">
+            </div>
+
+            <!-- مستوى النشاط -->
+            <div class="form-group">
+                <label>Activity Level:</label>
+                <div class="custom-select-wrapper calc-dropdown">
+                    <input type="hidden" id="calcActivity" value="1.55">
+                    <button type="button" class="custom-select-trigger">
+                        <span class="selected-text">Moderate (3-5 days/week)</span>
+                        <span class="custom-select-arrow">▼</span>
+                    </button>
+                    <ul class="custom-select-options">
+                        <li data-value="1.2">Sedentary (Little or no exercise)</li>
+                        <li data-value="1.375">Light (1-3 days/week)</li>
+                        <li data-value="1.55" class="selected">Moderate (3-5 days/week)</li>
+                        <li data-value="1.725">Active (6-7 days/week)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- الهدف الرياضي -->
+            <div class="form-group">
+                <label>Fitness Goal:</label>
+                <div class="custom-select-wrapper calc-dropdown">
+                    <input type="hidden" id="calcGoal" value="maintain">
+                    <button type="button" class="custom-select-trigger">
+                        <span class="selected-text">Maintain Weight</span>
+                        <span class="custom-select-arrow">▼</span>
+                    </button>
+                    <ul class="custom-select-options">
+                        <li data-value="maintain" class="selected">Maintain Weight</li>
+                        <li data-value="cut">Fat Loss (Cutting)</li>
+                        <li data-value="bulk">Muscle Gain (Bulking)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" id="calculateFitnessBtn" class="calc-submit-btn">Calculate Now</button>
+
+                <div id="calcResultsBox" class="calc-results" style="display: none;">
+            <!-- حلقة مؤشر كتلة الجسم BMI -->
+            <div class="calc-res-item">
+                <div class="ring-wrapper">
+                    <svg class="progress-ring" width="120" height="120" viewBox="0 0 120 120">
+                        <circle class="progress-ring-bg" cx="60" cy="60" r="50" />
+                        <circle id="bmiRingCircle" class="progress-ring-fill" cx="60" cy="60" r="50" />
+                    </svg>
+                    <div class="ring-center-text">
+                        <strong id="resBmiValue" class="calc-res-num">0</strong>
+                        <span class="ring-unit">BMI</span>
+                    </div>
+                </div>
+                <span class="calc-res-label">Your BMI:</span>
+                <span id="resBmiStatus" class="calc-res-badge result-reveal-badge">--</span>
+            </div>
+
+            <!-- حلقة السعرات اليومية -->
+            <div class="calc-res-item">
+                <div class="ring-wrapper">
+                    <svg class="progress-ring" width="120" height="120" viewBox="0 0 120 120">
+                        <circle class="progress-ring-bg" cx="60" cy="60" r="50" />
+                        <circle id="calRingCircle" class="progress-ring-fill" cx="60" cy="60" r="50" />
+                    </svg>
+                    <div class="ring-center-text">
+                        <strong id="resCaloriesValue" class="calc-res-num">0</strong>
+                        <span id="resCaloriesNote" class="ring-unit">kcal / day</span>
+                    </div>
+                </div>
+                <span class="calc-res-label">Daily Calories Target:</span>
+                <span id="resGoalBadge" class="calc-res-badge result-reveal-badge">--</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- ==================== [ADDON 1: END - BMI & CALORIES CALCULATOR] ==================== -->
+
+
+                <!-- ================= 8. VERIFIED MEMBER FEEDBACK ================= -->
+        <section id="feedback">
+            <h2>Member Reviews & Feedback</h2>
+            <p>Only registered Fusion Gym members can submit a review using their Name and National ID:</p>
+
+            <!-- نموذج إضافة رأي (محمي بالاسم والرقم الوطني) -->
+            <form id="feedbackForm" class="feedback-form">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="fbName">Member Name:</label>
+                        <input type="text" id="fbName" placeholder="Enter your registered name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fbNationalId">National ID:</label>
+                        <input type="text" id="fbNationalId" placeholder="Enter your National ID" required>
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="fbRating">Your Rating:</label>
+                        <div class="custom-select-wrapper" id="ratingDropdown">
+                         <input type="hidden" id="fbRating" value="5">
+                          <button type="button" class="custom-select-trigger" id="ratingTrigger">
+                            <span id="ratingSelectedText">⭐⭐⭐⭐⭐ (5/5 - Excellent)</span>
+                            <span class="custom-select-arrow">▼</span>
+                          </button>
+                          <ul class="custom-select-options" id="ratingOptions">
+                            <li data-value="5" class="selected">⭐⭐⭐⭐⭐ (5/5 - Excellent)</li>
+                            <li data-value="4">⭐⭐⭐⭐ (4/5 - Very Good)</li>
+                            <li data-value="3">⭐⭐⭐ (3/5 - Good)</li>
+                            <li data-value="2">⭐⭐ (2/5 - Fair)</li>
+                            <li data-value="1">⭐ (1/5 - Needs Improvement)</li>
+                          </ul>
+                     </div>
+
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="fbComment">Your Feedback:</label>
+                    <textarea id="fbComment" rows="3" placeholder="Share your experience with Fusion Gym coaches and equipment..." required></textarea>
+                </div>
+
+                <button type="submit" id="submitFeedbackBtn">Post Review</button>
+            </form>
+
+            <!-- قائمة عرض آراء المشتركين الموثقين -->
+            <div id="reviewsList" class="reviews-grid">
+                <!-- ستظهر التقييمات هنا تلقائياً -->
+            </div>
+
+            <!-- زر عرض المزيد / إخفاء الزائد للحفاظ على رتابة الصفحة -->
+            <div class="reviews-actions">
+                <button type="button" id="toggleReviewsBtn" class="load-more-btn" style="display: none;">
+                    Show All Reviews
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <hr>
+
+ <div id="contact" class="contact-box">
+            <h4>Contact & Location</h4>
+            <p><strong>Address:</strong>Al Qassaa, Damascus, Syria</p>
+            <p><strong>Phone:</strong> <a href="tel:0114444610">011 444 4610</a></p>
+            <p class="contact-mobile-row">
+    <strong>Mobile:</strong>
+    <a href="tel:+963981025574" dir="ltr">+963 981 025 574</a>
+    <a href="https://wa.me/0981025574" target="_blank" class="contact-wa-icon" aria-label="WhatsApp" title="Chat on WhatsApp">
+        <svg viewBox="0 0 32 32" width="22" height="22" fill="#25D366">
+            <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.4L3.2 28.8l6.58-1.724a12.74 12.74 0 0 0 6.224 1.624h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.715 12.715 0 0 0 16.004 3.2zm0 23.336h-.004a10.61 10.61 0 0 1-5.41-1.482l-.388-.23-3.904 1.024 1.042-3.806-.252-.402a10.615 10.615 0 0 1-1.628-5.64c0-5.868 4.774-10.642 10.646-10.642 2.842 0 5.514 1.108 7.522 3.118a10.573 10.573 0 0 1 3.116 7.528c0 5.868-4.774 10.632-10.74 10.632zm5.838-7.968c-.32-.16-1.894-.934-2.188-1.042-.294-.106-.508-.16-.72.16-.214.32-.826 1.042-1.014 1.256-.186.214-.374.24-.694.08-.32-.16-1.352-.498-2.574-1.588-.952-.848-1.594-1.896-1.78-2.216-.188-.32-.02-.494.14-.654.144-.144.32-.374.48-.56.16-.188.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.736-.988-2.376-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668s1.148 3.096 1.308 3.31c.16.214 2.258 3.448 5.47 4.834.764.33 1.36.528 1.826.676.768.244 1.466.21 2.018.128.616-.092 1.894-.774 2.162-1.522.266-.748.266-1.388.186-1.522-.08-.134-.294-.214-.614-.374z"/>
+        </svg>
+    </a>
+</p>
+
+            <p><strong>Email:</strong> <a href="mailto:info@fusiongym-damascus.com">info@fusiongym-damascus.com</a></p>
+            <p>
+                <a href="https://maps.app.goo.gl/Fk4oY2ZLkhj7g6b98" target="_blank" class="map-btn">
+                    📍 Open Location on Google Maps
+                </a>
+            </p>
+        </div>
+</body>
+</html>

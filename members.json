@@ -1,0 +1,42 @@
+[
+    {
+        "name": "Yazan Chamieh",
+        "nameAr": "يزن شامية",
+        "nationalId": "0000011111",
+        "startDate": "2026-11-15",
+        "endDate": "2026-12-15",
+        "duration": "1 Month"
+    },
+    {
+        "name": "Ahmad Al-Shami",
+        "nameAr": "أحمد الشامي",
+        "nationalId": "0111111110",
+        "startDate": "2026-10-01",
+        "endDate": "2027-01-01",
+        "duration": "3 Months"
+    },
+    {
+        "name": "Sara Al-Ali",
+        "nameAr": "سارة العلي",
+        "nationalId": "1000000001",
+        "startDate": "2026-11-20",
+        "endDate": "2026-12-20",
+        "duration": "1 Month"
+    },
+    {
+        "name": "Kareem Haddad",
+        "nameAr": "كريم حداد",
+        "nationalId": "1111111111",
+        "startDate": "2026-09-01",
+        "endDate": "2026-10-01",
+        "duration": "1 Month"
+    },
+    {
+        "name": "Firas Chamieh",
+        "nameAr": "فراس شامية",
+        "nationalId": "0000000000",
+        "startDate": "2026-11-01",
+        "endDate": "2026-12-01",
+        "duration": "1 Month"
+    }
+]
