@@ -199,6 +199,57 @@ header #mainNav ul li a.nav-selected:focus {
 }
 
 /* ==========================================================================
+   تثبيت شريط التنقل (Header) في سطر واحد على اللابتوب والكمبيوتر
+   ========================================================================== */
+@media (min-width: 851px) {
+    header {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-wrap: nowrap !important;
+        padding: 12px 3% !important;
+        gap: 16px !important;
+    }
+
+    header .header-top {
+        display: contents !important;
+    }
+
+    header .brand-logo {
+        order: 1 !important;
+        flex-shrink: 0 !important;
+    }
+
+    header #mainNav {
+        order: 2 !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    header #mainNav ul {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 16px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    header .header-actions {
+        order: 3 !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        flex-shrink: 0 !important;
+    }
+
+    header .mobile-menu-btn {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
    4. تنسيق الأقسام الرئيسية (Main & Sections)
    ========================================================================== */
 section {
