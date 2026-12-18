@@ -191,8 +191,9 @@
     function renderReviews() {
         if (!reviewsList) return;
         reviewsList.innerHTML = "";
+         const approvedReviews = allReviews.filter(rev => rev.status === "approved");
 
-        if (allReviews.length === 0) {
+        if (approvedReviews.length === 0) {
             reviewsList.innerHTML = `<p style="color: var(--light-gray); grid-column: 1 / -1;">${
                 currentLang === "ar"
                     ? "لا توجد تقييمات بعد. كن أول مشترك يشاركنا رأيه!"
@@ -202,7 +203,7 @@
             return;
         }
 
-        const reviewsToDisplay = showAllReviews ? allReviews : allReviews.slice(0, MAX_VISIBLE_REVIEWS);
+        const reviewsToDisplay = showAllReviews ? approvedReviews : approvedReviews.slice(0, MAX_VISIBLE_REVIEWS);
 
         reviewsToDisplay.forEach(rev => {
             const stars = "⭐".repeat(rev.rating);
@@ -262,11 +263,11 @@
         });
 
         if (toggleReviewsBtn) {
-            if (allReviews.length > MAX_VISIBLE_REVIEWS) {
+            if (approvedReviews.length > MAX_VISIBLE_REVIEWS) {
                 toggleReviewsBtn.style.display = "inline-block";
                 toggleReviewsBtn.textContent = currentLang === "ar"
-                    ? (showAllReviews ? "عرض أقل" : `عرض كل الآراء (${allReviews.length})`)
-                    : (showAllReviews ? "Show Less" : `Show All Reviews (${allReviews.length})`);
+                    ? (showAllReviews ? "عرض أقل" : `عرض كل الآراء (${approvedReviews.length})`)
+                    : (showAllReviews ? "Show Less" : `Show All Reviews (${approvedReviews.length})`);
             } else {
                 toggleReviewsBtn.style.display = "none";
             }
@@ -343,7 +344,8 @@
                 const newReview = {
                     name: (currentLang === "ar" && isMember.nameAr) ? isMember.nameAr : isMember.name,
                     rating: rating,
-                    comment: comment
+                    comment: comment,
+                    status: "pending"
                 };
 
                 currentRealReviews.unshift(newReview);
@@ -363,8 +365,8 @@
                     renderReviews();
                     feedbackForm.reset();
                     alert(currentLang === "ar"
-                        ? "✅ شكراً لك! تم نشر تقييمك الموثّق وسيظهر على جميع الأجهزة."
-                        : "✅ Thank you! Your verified review is now live on all devices.");
+                        ? "✅ شكراً لك! تقييمك بانتظار موافقة الإدارة."
+                        : "✅ Thank you! Your review is pending approval.");
                 } else {
                     const errText = await updateRes.text();
                     alert("خطأ من الخادم: " + errText);
