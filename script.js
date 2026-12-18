@@ -176,7 +176,7 @@
     // 6. نظام آراء المشتركين الموثّق المشترك بين جميع الأجهزة (موبايل ولابتوب)
     // ======================================================================
     const JSONBIN_BIN_ID = "6b16d8339ae09061bb9dec13";
-    const JSONBIN_API_KEY = "$2a$10$Zcea29j1DScX13Qp1pXCYuvAZoKM.PGVqZQulYeEiZsjbm67XCDqe";
+    const JSONBIN_API_KEY = "$2a$10$0tMkyD.ZqCLVTSpYGVuuVOlmB6REDLTAKwKeTInL7ATEV/WFs0ODa";
 
     const jbHost = ["api", "jsonbin", "io"].join(".");
     const JSONBIN_URL = `https://${jbHost}/v3/b/${JSONBIN_BIN_ID}`;
@@ -353,7 +353,7 @@
                     method: "PUT",
                     headers: {
                         "Content-Type": "application/json",
-                        "X-Master-Key": JSONBIN_API_KEY
+                        "X-Access-Key": JSONBIN_API_KEY
                     },
                     body: JSON.stringify(currentRealReviews)
                 });
