@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fusion Gym - Admin</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <style>
+    .admin-page {
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .admin-page h1 {
+        color: var(--red);
+        font-size: 36px;
+        margin-bottom: 10px;
+    }
+
+    .admin-page h2 {
+        margin-bottom: 30px;
+    }
+
+    .admin-page h3 {
+        margin: 20px auto 10px;
+        color: var(--red);
+    }
+
+    .admin-page p {
+        margin: 10px 0;
+    }
+
+    .admin-page #pendingReviews,
+    .admin-page #approvedReviews,
+    .admin-page #rejectedReviews {
+        max-width: 800px;
+        margin: 15px auto;
+        padding: 20px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 12px;
+    }
+
+    /* Admin review cards */
+.admin-review-card {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 8px 0;
+    padding: 9px 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    text-align: right;
+}
+
+.admin-review-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.admin-review-name {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.admin-review-badge {
+    font-size: 11px;
+    color: #aaa;
+}
+
+.admin-review-stars {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.admin-review-comment {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 5px 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.admin-review-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.admin-review-actions button {
+    flex: 1;
+    min-height: 36px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.admin-approve-btn {
+    background: #198754;
+}
+
+.admin-reject-btn {
+    background: #dc3545;
+}
+
+.admin-review-actions button:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.admin-review-actions button:active {
+    transform: scale(0.97);
+}
+
+@media (max-width: 600px) {
+    .admin-review-card {
+        padding: 9px 10px;
+    }
+}
+</style>
+</head>
+
+<body class="admin-page">
+
+    <h1>Fusion Gym</h1>
+    <h2>لوحة إدارة التقييمات</h2>
+
+    <p>عدد التقييمات بانتظار الموافقة: <span>0</span></p>
+
+    <hr>
+
+    <h3>التقييمات المعلقة</h3>
+    <div id="pendingReviews">
+        <p>لا توجد تقييمات حالياً.</p>
+    </div>
+
+    <h3>التقييمات المقبولة</h3>
+    <div id="approvedReviews">
+        <p>لا توجد تقييمات مقبولة حالياً.</p>
+    </div>
+
+    <h3>التقييمات المرفوضة</h3>
+    <div id="rejectedReviews">
+        <p>لا توجد تقييمات مرفوضة حالياً.</p>
+    </div>
+
+
+                <!--========== JAVASCRIPT SECTION ===========-->
+    <script>
+const jbHost = ["api", "jsonbin", "io"].join(".");
+
+// ضع هنا نفس BIN ID الموجود في script.js
+const JSONBIN_BIN_ID = "6b16d8339ae09061bb9dec13";
+
+// ضع هنا نفس Access Key الموجود في script.js
+const JSONBIN_API_KEY = "$2a$10$8Sm/UGXcvhhc9I2gtigFB.7mZEHFWDqu7SD0YAhjvHNSe2PscPjEC";
+
+const JSONBIN_URL = `https://${jbHost}/v3/b/${JSONBIN_BIN_ID}`;
+
+let allReviews = [];
+
+const pendingContainer = document.getElementById("pendingReviews");
+const approvedContainer = document.getElementById("approvedReviews");
+const rejectedContainer = document.getElementById("rejectedReviews");
+
+async function loadReviews() {
+    try {
+        const response = await fetch(
+            `${JSONBIN_URL}/latest?meta=false&_=${Date.now()}`,
+            {
+                headers: {
+                    "X-Access-Key": JSONBIN_API_KEY
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("تعذر تحميل التقييمات");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error("بيانات غير صحيحة");
+        }
+
+        allReviews = data.filter(
+            item => item && !item.init && item.name && item.comment
+        );
+
+        renderAdminReviews();
+
+    } catch (error) {
+        console.error(error);
+        pendingContainer.textContent = "حدث خطأ أثناء تحميل التقييمات.";
+    }
+}
+
+function renderAdminReviews() {
+    pendingContainer.innerHTML = "";
+    approvedContainer.innerHTML = "";
+    rejectedContainer.innerHTML = "";
+
+    const pending = allReviews.filter(
+        review => !review.status || review.status === "pending"
+    );
+
+    const approved = allReviews.filter(
+        review => review.status === "approved"
+    );
+
+    const rejected = allReviews.filter(
+        review => review.status === "rejected"
+    );
+
+    document.querySelector(".admin-page > p span").textContent =
+        pending.length;
+
+    renderReviewList(pending, pendingContainer, "pending");
+    renderReviewList(approved, approvedContainer, "approved");
+    renderReviewList(rejected, rejectedContainer, "rejected");
+}
+
+function renderReviewList(reviews, container, type) {
+    if (reviews.length === 0) {
+        container.textContent = "لا توجد تقييمات حالياً.";
+        return;
+    }
+
+    reviews.forEach(review => {
+        const card = document.createElement("div");
+        card.className = "admin-review-card";
+
+        const header = document.createElement("div");
+        header.className = "admin-review-header";
+
+        const name = document.createElement("span");
+        name.className = "admin-review-name";
+        name.textContent = review.name;
+
+        const rating = document.createElement("span");
+        rating.className = "admin-review-stars";
+        rating.textContent = "⭐️".repeat(Number(review.rating) || 0);
+
+        const badge = document.createElement("span");
+        badge.className = "admin-review-badge";
+        badge.textContent = "مشترك موثّق ✓";
+
+        header.append(name, rating, badge);
+
+        const comment = document.createElement("p");
+        comment.className = "admin-review-comment";
+        comment.textContent = review.comment;
+
+        card.append(header, comment);
+
+        if (type === "pending") {
+            const actions = document.createElement("div");
+            actions.className = "admin-review-actions";
+
+            const acceptButton = document.createElement("button");
+            acceptButton.className = "admin-approve-btn";
+            acceptButton.textContent = "قبول";
+            acceptButton.onclick = () =>
+                updateReview(review, "approved");
+
+            const rejectButton = document.createElement("button");
+            rejectButton.className = "admin-reject-btn";
+            rejectButton.textContent = "رفض";
+            rejectButton.onclick = () =>
+                updateReview(review, "rejected");
+
+            actions.append(acceptButton, rejectButton);
+            card.appendChild(actions);
+        }
+
+        container.appendChild(card);
+    });
+}
+
+async function updateReview(review, newStatus) {
+    const oldStatus = review.status;
+    review.status = newStatus;
+
+    try {
+        const response = await fetch(JSONBIN_URL, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "X-Access-Key": JSONBIN_API_KEY
+            },
+            body: JSON.stringify(allReviews)
+        });
+
+        if (!response.ok) {
+            throw new Error("فشل تحديث التقييم");
+        }
+
+        renderAdminReviews();
+
+        } catch (error) {
+        review.status = oldStatus;
+        alert("تعذر تحديث التقييم. حاول مرة أخرى.");
+        console.error(error);
+        renderAdminReviews();
+    }
+}
+
+loadReviews();
+</script>
+
+</body>
+</html>
