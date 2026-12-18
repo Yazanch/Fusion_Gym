@@ -176,7 +176,7 @@
     // 6. نظام آراء المشتركين الموثّق المشترك بين جميع الأجهزة (موبايل ولابتوب)
     // ======================================================================
     const JSONBIN_BIN_ID = "6b16d8339ae09061bb9dec13";
-    const JSONBIN_API_KEY = "$2a$10$0tMkyD.ZqCLVTSpYGVuuVOlmB6REDLTAKwKeTInL7ATEV/WFs0ODa";
+    const JSONBIN_API_KEY = "$2a$10$8Sm/UGXcvhhc9I2gtigFB.7mZEHFWDqu7SD0YAhjvHNSe2PscPjEC";
 
     const jbHost = ["api", "jsonbin", "io"].join(".");
     const JSONBIN_URL = `https://${jbHost}/v3/b/${JSONBIN_BIN_ID}`;
